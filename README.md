@@ -25,12 +25,12 @@ Work is gated lesson-by-lesson. Finish one gate before the next.
 ### Phase 1 — Simple monolith
 
 **Lesson 1a — Docker + health check**
-- [ ] `requirements.txt`, `Dockerfile`, `docker-compose.yml` (api + postgres)
-- [ ] `GET /health` returns 200
+- [x] `requirements.txt`, `Dockerfile`, `docker-compose.yml` (api + postgres)
+- [x] `GET /health` returns 200
 
 **Lesson 1b — Models & schemas**
-- [ ] `Event`, `Ticket`, `User` models
-- [ ] Race-prone `remaining` inventory field
+- [x] `Event`, `Ticket`, `User` models
+- [x] Race-prone `remaining` inventory field
 
 **Lesson 1c — Event & ticket reads**
 - [ ] `POST /events` — create event with N tickets
@@ -93,4 +93,4 @@ Replace X/Y with real numbers from `METRICS.md`.
 
 ## Current status
 
-**Active lesson:** 1a — Docker Postgres + FastAPI `/health`
+**Active lesson:** 1c — Event & ticket reads
