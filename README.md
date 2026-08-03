@@ -6,53 +6,73 @@ High-volume event ticketing system built as a **crash & scale** portfolio projec
 
 Learn (and demonstrate) how ticket-drop traffic exposes database pool exhaustion, latency spikes, and inventory race conditions — then fix them with load balancing, caching/locks, async workers, and connection pooling.
 
+Feature contracts (inputs, outputs, state changes, errors, performance): see [SPEC.md](SPEC.md).
+
 ## Stack
 
-| Phase | What's running |
-|-------|----------------|
-| 1 | FastAPI + SQLAlchemy (sync) + PostgreSQL (Docker Compose) |
-| 2 | Same + k6 load tests |
-| 3 | NGINX → 2+ FastAPI workers → Redis + Celery/RabbitMQ + PgBouncer + Postgres |
+
+| Phase | What's running                                                              |
+| ----- | --------------------------------------------------------------------------- |
+| 1     | FastAPI + SQLAlchemy (sync) + PostgreSQL (Docker Compose)                   |
+| 2     | Same + k6 load tests                                                        |
+| 3     | NGINX → 2+ FastAPI workers → Redis + Celery/RabbitMQ + PgBouncer + Postgres |
+
+
+
 
 ## How this repo is built (lessons)
 
 Work is gated lesson-by-lesson. Finish one gate before the next.
 
 ### Lesson 0 — Repo & mental model
+
 - [x] Create project, `git init`, `app/` + `loadtest/`
 - [x] README describing goal + phases
+
+
 
 ### Phase 1 — Simple monolith
 
 **Lesson 1a — Docker + health check**
+
 - [x] `requirements.txt`, `Dockerfile`, `docker-compose.yml` (api + postgres)
 - [x] `GET /health` returns 200
 
 **Lesson 1b — Models & schemas**
+
 - [x] `Event`, `Ticket`, `User` models
 - [x] Race-prone `remaining` inventory field
 
 **Lesson 1c — Event & ticket reads**
-- [ ] `POST /events` — create event with N tickets
-- [ ] `GET /events/{id}` — event + remaining inventory
-- [ ] `GET /users/{id}/tickets` — user's purchased tickets
+
+- [x] `POST /events` — create event with N tickets
+- [x] `GET /events/{id}` — event + remaining inventory
+- [x] `GET /users/{id}/tickets` — user's purchased tickets
 
 **Lesson 1d — Naive purchase (intentionally wrong)**
-- [ ] `POST /events/{id}/purchase` — read-modify-write, no row lock
-- [ ] Small SQLAlchemy pool (`pool_size` / `max_overflow` ≈ 5) so exhaustion shows up under load
+
+- [x] `POST /events/{id}/purchase` — read-modify-write, no row lock
+- [x] Small SQLAlchemy pool (`pool_size` / `max_overflow` ≈ 5) so exhaustion shows up under load
+
+
 
 ### Phase 2 — Stress until it fails
 
 **Lesson 2a — k6 basics**
+
 - [ ] Install k6; write `loadtest/ticket_drop.js` (setup + purchase)
 
 **Lesson 2b — Ticket-drop ramp**
+
 - [ ] Ramp ~100 → 1,000 → 10,000 VUs (or until the machine dies)
 - [ ] Note where it breaks (errors, p99, pool, CPU/mem)
 
 **Lesson 2c — Before metrics**
+
 - [ ] Fill `METRICS.md` Before column + oversell SQL check
 - [ ] Do **not** start Phase 3 until Before numbers exist
+
+
 
 ### Phase 3 — Scale (one change at a time)
 
@@ -77,13 +97,17 @@ Phase 1 is only: **Client → FastAPI → PostgreSQL**.
 
 Fill in `METRICS.md` as you measure (numbers must be yours).
 
-| Metric | Before (Monolith) | After (Scaled) |
-|--------|-------------------|----------------|
-| Max sustained RPS before errors | | |
-| p99 latency at target RPS | | |
-| Error rate at peak concurrency | | |
-| DB connections at peak | | |
-| Overselling incidents | | |
+
+| Metric                          | Before (Monolith) | After (Scaled) |
+| ------------------------------- | ----------------- | -------------- |
+| Max sustained RPS before errors |                   |                |
+| p99 latency at target RPS       |                   |                |
+| Error rate at peak concurrency  |                   |                |
+| DB connections at peak          |                   |                |
+| Overselling incidents           |                   |                |
+
+
+
 
 ## CV bullet (draft after Lesson 3e)
 
@@ -93,4 +117,4 @@ Replace X/Y with real numbers from `METRICS.md`.
 
 ## Current status
 
-**Active lesson:** 1c — Event & ticket reads
+**Active lesson:** 2a — k6 basics
