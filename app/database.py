@@ -8,7 +8,12 @@ DATABASE_URL = os.getenv(
     "postgresql+psycopg2://flashticket:flashticket@localhost:5432/flashticket",
 )
 
-engine = create_engine(DATABASE_URL)
+# Small pool on purpose (Lesson 1d): exhaustion shows up under load in Phase 2.
+engine = create_engine(
+    DATABASE_URL,
+    pool_size=5,
+    max_overflow=5,
+)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
