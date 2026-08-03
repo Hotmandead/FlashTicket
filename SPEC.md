@@ -79,6 +79,21 @@ Entities: `User`, `Event`, `Ticket`. See [ORM.md](ORM.md).
 
 ---
 
+### F4a List users
+
+| Field | Value |
+| --- | --- |
+| **Status / Lesson** | Done |
+| **Endpoint** | `GET /users` |
+| **Inputs** | None |
+| **Expected outputs** | `200` — `UserRead[]`: `{ id, email, created_at }` |
+| **State changes** | None |
+| **Error handling** | None (always `200`; empty list `[]` if no users) |
+| **Constraints** | Returns all users; no pagination, auth, or filtering |
+| **Performance** | N/A (Phase 1) |
+
+---
+
 ### F5 Purchase ticket
 
 | Field | Value |
