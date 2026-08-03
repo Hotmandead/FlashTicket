@@ -24,6 +24,10 @@ class EventRead(BaseModel):
     remaining_tickets: int
     created_at: datetime
 
+class PurchaseRequest(BaseModel):
+    user_id: int
+
+
 class TicketRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
