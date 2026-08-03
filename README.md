@@ -60,17 +60,17 @@ Work is gated lesson-by-lesson. Finish one gate before the next.
 
 **Lesson 2a — k6 basics**
 
-- [ ] Install k6; write `loadtest/ticket_drop.js` (setup + purchase)
+- [x] Install k6; write `loadtest/ticket_drop.js` (setup + purchase)
 
 **Lesson 2b — Ticket-drop ramp**
 
-- [ ] Ramp ~100 → 1,000 → 10,000 VUs (or until the machine dies)
-- [ ] Note where it breaks (errors, p99, pool, CPU/mem)
+- [x] Ramp ~100 → 1,000 → 10,000 VUs (or until the machine dies)
+- [x] Note where it breaks (errors, p99, pool, CPU/mem)
 
 **Lesson 2c — Before metrics**
 
-- [ ] Fill `METRICS.md` Before column + oversell SQL check
-- [ ] Do **not** start Phase 3 until Before numbers exist
+- [x] Fill `METRICS.md` Before column + oversell SQL check
+- [x] Do **not** start Phase 3 until Before numbers exist
 
 
 
@@ -100,11 +100,11 @@ Fill in `METRICS.md` as you measure (numbers must be yours).
 
 | Metric                          | Before (Monolith) | After (Scaled) |
 | ------------------------------- | ----------------- | -------------- |
-| Max sustained RPS before errors |                   |                |
-| p99 latency at target RPS       |                   |                |
-| Error rate at peak concurrency  |                   |                |
-| DB connections at peak          |                   |                |
-| Overselling incidents           |                   |                |
+| Max sustained RPS before errors | ~58 RPS (100 VUs) |                |
+| p99 latency at target RPS       | 30.01s            |                |
+| Error rate at peak concurrency  | 65.57% (1000 VUs) |                |
+| DB connections at peak          | 16                |                |
+| Overselling incidents           | 5 (counter drift) |                |
 
 
 
@@ -117,4 +117,4 @@ Replace X/Y with real numbers from `METRICS.md`.
 
 ## Current status
 
-**Active lesson:** 2a — k6 basics
+**Active lesson:** Phase 2 complete — ready for 3a
