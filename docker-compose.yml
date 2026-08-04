@@ -2,14 +2,15 @@ include:
   - infra.yml
 
 services:
-  api:
+  api1:
     build: .
-    ports:
-      - "8000:8000"
     environment:
       DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
     depends_on:
       db:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     command:
       [
@@ -19,12 +20,34 @@ services:
         "0.0.0.0",
         "--port",
         "8000",
-        "--reload",
       ]
-    develop:
-      watch:
-        - action: sync
-          path: ./app
-          target: /code/app
-        - action: rebuild
-          path: ./requirements.txt
+  
+  api2:
+    build: .
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command:
+      [
+        "uvicorn",
+        "app.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+      ]
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - api1
+      - api2

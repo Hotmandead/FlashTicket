@@ -76,11 +76,25 @@ Work is gated lesson-by-lesson. Finish one gate before the next.
 
 ### Phase 3 — Scale (one change at a time)
 
-**Lesson 3a** — NGINX + 2 FastAPI workers  
-**Lesson 3b** — Redis cache for reads + distributed lock / atomic inventory on purchase  
-**Lesson 3c** — Celery + RabbitMQ (issue ticket / fake email off the request path)  
-**Lesson 3d** — PgBouncer + indexes on `event_id` / `user_id`  
-**Lesson 3e** — Re-run the **same** k6 script; fill After metrics + CV bullet
+**Lesson 3a — NGINX + 2 FastAPI workers**  
+
+- [x] NGINX load balancer routing to 2 FastAPI app containers
+
+**Lesson 3b — Redis cache & locks**  
+
+- [x] Redis cache for reads + distributed lock / atomic inventory on purchase  
+
+**Lesson 3c — Async tasks**  
+
+- [ ] Celery + RabbitMQ (issue ticket / fake email off the request path)  
+
+**Lesson 3d — Database scaling**  
+
+- [ ] PgBouncer + indexes on `event_id` / `user_id`  
+
+**Lesson 3e — Remeasure**  
+
+- [ ] Re-run the **same** k6 script; fill After metrics + CV bullet
 
 ## Target architecture (Phase 3)
 
@@ -117,4 +131,4 @@ Replace X/Y with real numbers from `METRICS.md`.
 
 ## Current status
 
-**Active lesson:** Phase 2 complete — ready for 3a
+**Active lesson:** Lesson 3c — Async tasks
